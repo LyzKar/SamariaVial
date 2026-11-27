@@ -1,5 +1,5 @@
 <div align="right">
-  <img src="./logo-unimagdalena.png" alt="Universidad del Magdalena" width="110" />
+  <img src="./logo-unimag.png" alt="Universidad del Magdalena" width="110" />
 </div>
 
 # Control y Monitoreo de Obstrucción del Espacio Público
