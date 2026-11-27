@@ -3,15 +3,27 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Control Obstrucción Espacio Público - Prueba Mapa</title>
+  <title>Control de Obstrucción del Espacio Público - Alrededores Unimagdalena</title>
 
-  <!-- Estilos de Leaflet -->
   <link
     rel="stylesheet"
     href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
   />
 
   <style>
+    :root {
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --accent: #0f172a;
+      --accent-hover: #1e293b;
+      --alto: #dc2626;
+      --medio: #d97706;
+      --bajo: #16a34a;
+    }
+
     * {
       box-sizing: border-box;
     }
@@ -19,113 +31,688 @@
     body {
       margin: 0;
       padding: 16px;
-      font-family: system-ui, -apple-system, sans-serif;
-      background-color: #f8fafc;
-      color: #0f172a;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
     }
 
-    h1 {
-      margin: 0 0 6px;
-      font-size: 1.25rem;
+    .contenedor {
+      max-width: 1320px;
+      margin: 0 auto;
     }
 
-    .subtitulo {
-      margin: 0 0 14px;
-      font-size: 0.9rem;
-      color: #475569;
-    }
-
-    .barra-prueba {
+    header {
       display: flex;
       flex-wrap: wrap;
-      gap: 12px;
-      align-items: center;
-      margin-bottom: 12px;
-      font-size: 0.875rem;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 16px;
     }
 
-    .coords-box {
-      padding: 6px 10px;
-      background: #ffffff;
-      border: 1px solid #cbd5e1;
-      border-radius: 6px;
+    header h1 {
+      margin: 0;
+      font-size: 1.35rem;
+    }
+
+    header p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .kpis {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .kpi-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+
+    .kpi-label {
+      font-size: 0.78rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .kpi-valor {
+      font-size: 1.45rem;
+      font-weight: 700;
+      margin-top: 4px;
+    }
+
+    .kpi-sub {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .layout-principal {
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+
+    @media (max-width: 980px) {
+      .layout-principal {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      margin-bottom: 16px;
+    }
+
+    .panel h2 {
+      margin: 0 0 12px;
+      font-size: 1.05rem;
+    }
+
+    .grid-form {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 10px;
+    }
+
+    .campo {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .campo label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .campo input,
+    .campo select {
+      padding: 7px 9px;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      font-size: 0.88rem;
+      background: #fff;
+      color: var(--text);
+    }
+
+    .acciones {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+      align-items: center;
+    }
+
+    button {
+      padding: 8px 12px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #f8fafc;
+    }
+
+    button.primario {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    button.primario:hover {
+      background: var(--accent-hover);
     }
 
     #mapa {
       width: 100%;
-      height: 520px;
-      border-radius: 10px;
-      border: 1px solid #cbd5e1;
+      height: 500px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
       overflow: hidden;
     }
+
+    .estado-msg {
+      margin-top: 10px;
+      font-size: 0.85rem;
+      min-height: 20px;
+    }
+
+    .estado-ok {
+      color: var(--bajo);
+      font-weight: 600;
+    }
+
+    .estado-err {
+      color: var(--alto);
+      font-weight: 600;
+    }
+
+    .tabla-wrap {
+      max-height: 300px;
+      overflow: auto;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.83rem;
+    }
+
+    th, td {
+      padding: 8px 10px;
+      border-bottom: 1px solid #e2e8f0;
+      text-align: left;
+    }
+
+    th {
+      background: #f8fafc;
+      position: sticky;
+      top: 0;
+      font-weight: 600;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .badge-Alto { background: var(--alto); }
+    .badge-Medio { background: var(--medio); }
+    .badge-Bajo { background: var(--bajo); }
   </style>
 </head>
 <body>
-  <h1>Prueba de Mapa - Obstrucción del Espacio Público</h1>
-  <p class="subtitulo">
-    Santa Marta · Alrededores Universidad del Magdalena (OpenStreetMap + Leaflet + Leaflet.heat)
-  </p>
+  <div class="contenedor">
+    <header>
+      <div>
+        <h1>Monitor de Obstrucción del Espacio Público</h1>
+        <p>Alrededores Universidad del Magdalena · Santa Marta</p>
+      </div>
+      <div id="info-estado-general" style="font-size: 0.85rem; color: var(--muted);">
+        Inicializando...
+      </div>
+    </header>
 
-  <div class="barra-prueba">
-    <span id="estado-carga">Cargando datos...</span>
-    <span class="coords-box" id="coords-seleccion">
-      Clic en el mapa: sin punto seleccionado
-    </span>
+    <!-- Indicadores operativos -->
+    <section class="kpis" id="panel-kpis">
+      <div class="kpi-card">
+        <div class="kpi-label">Reportes visibles</div>
+        <div class="kpi-valor" id="kpi-total">0</div>
+        <div class="kpi-sub" id="kpi-niveles">Alto: 0 · Medio: 0 · Bajo: 0</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Criticidad promedio</div>
+        <div class="kpi-valor" id="kpi-promedio">0</div>
+        <div class="kpi-sub" id="kpi-maximo">Máximo: 0 / 10</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Cuadra más crítica</div>
+        <div class="kpi-valor" id="kpi-cuadra-puntaje">-</div>
+        <div class="kpi-sub" id="kpi-cuadra-nombre">Sin datos</div>
+      </div>
+    </section>
+
+    <div class="layout-principal">
+      <!-- Columna izquierda: Filtros + Mapa + Tabla -->
+      <div>
+        <section class="panel">
+          <h2>Filtros</h2>
+          <div class="grid-form">
+            <div class="campo">
+              <label for="filtro-cuadra">Cuadra</label>
+              <select id="filtro-cuadra">
+                <option value="todas">Todas</option>
+              </select>
+            </div>
+            <div class="campo">
+              <label for="filtro-categoria">Categoría</label>
+              <select id="filtro-categoria">
+                <option value="todas">Todas</option>
+                <option value="doble_fila">doble_fila</option>
+                <option value="via_prohibida">via_prohibida</option>
+                <option value="bloqueo_rampa_cebra_paradero">bloqueo_rampa_cebra_paradero</option>
+                <option value="invasion_anden">invasion_anden</option>
+              </select>
+            </div>
+            <div class="campo">
+              <label for="filtro-actor">Actor</label>
+              <select id="filtro-actor">
+                <option value="todos">Todos</option>
+                <option value="vehiculo_particular">vehiculo_particular</option>
+                <option value="motocicleta">motocicleta</option>
+                <option value="vehiculo_carga_descargando">vehiculo_carga_descargando</option>
+                <option value="mobiliario_comercial">mobiliario_comercial</option>
+              </select>
+            </div>
+            <div class="campo">
+              <label for="filtro-nivel">Nivel criticidad</label>
+              <select id="filtro-nivel">
+                <option value="todos">Todos</option>
+                <option value="Alto">Alto</option>
+                <option value="Medio">Medio</option>
+                <option value="Bajo">Bajo</option>
+              </select>
+            </div>
+            <div class="campo">
+              <label for="filtro-franja">Franja horaria</label>
+              <select id="filtro-franja">
+                <option value="todas">Todas</option>
+                <option value="pico">pico</option>
+                <option value="valle">valle</option>
+              </select>
+            </div>
+            <div class="campo">
+              <label for="filtro-desde">Desde</label>
+              <input type="datetime-local" id="filtro-desde" />
+            </div>
+            <div class="campo">
+              <label for="filtro-hasta">Hasta</label>
+              <input type="datetime-local" id="filtro-hasta" />
+            </div>
+          </div>
+          <div class="acciones">
+            <button type="button" id="btn-limpiar-filtros">Limpiar filtros</button>
+          </div>
+        </section>
+
+        <section class="panel">
+          <h2>Mapa de incidentes y calor</h2>
+          <div id="mapa"></div>
+        </section>
+
+        <section class="panel">
+          <h2>Listado de reportes filtrados (<span id="conteo-tabla">0</span>)</h2>
+          <div class="tabla-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Cuadra</th>
+                  <th>Categoría</th>
+                  <th>Actor</th>
+                  <th>Fecha/Hora</th>
+                  <th>Criticidad</th>
+                </tr>
+              </thead>
+              <tbody id="cuerpo-tabla-reportes"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+
+      <!-- Columna derecha: Captura de nuevo reporte + Importar/Exportar -->
+      <div>
+        <section class="panel">
+          <h2>Nuevo reporte</h2>
+          <p style="margin: 0 0 10px; font-size: 0.82rem; color: var(--muted);">
+            Haz clic en el mapa para fijar <strong>lat</strong> y <strong>lng</strong>, o usa tu ubicación actual.
+          </p>
+          <form id="form-nuevo-reporte">
+            <div class="grid-form">
+              <div class="campo">
+                <label for="rep-cuadra">Cuadra *</label>
+                <select id="rep-cuadra" required></select>
+              </div>
+              <div class="campo">
+                <label for="rep-categoria">Categoría *</label>
+                <select id="rep-categoria" required>
+                  <option value="doble_fila">doble_fila</option>
+                  <option value="via_prohibida">via_prohibida</option>
+                  <option value="bloqueo_rampa_cebra_paradero">bloqueo_rampa_cebra_paradero</option>
+                  <option value="invasion_anden">invasion_anden</option>
+                </select>
+              </div>
+              <div class="campo">
+                <label for="rep-actor">Actor *</label>
+                <select id="rep-actor" required>
+                  <option value="vehiculo_particular">vehiculo_particular</option>
+                  <option value="motocicleta">motocicleta</option>
+                  <option value="vehiculo_carga_descargando">vehiculo_carga_descargando</option>
+                  <option value="mobiliario_comercial">mobiliario_comercial</option>
+                </select>
+              </div>
+              <div class="campo">
+                <label for="rep-fecha">Fecha y hora *</label>
+                <input type="datetime-local" id="rep-fecha" required />
+              </div>
+              <div class="campo">
+                <label for="rep-lat">Latitud *</label>
+                <input type="number" step="any" id="rep-lat" placeholder="11.22618" required />
+              </div>
+              <div class="campo">
+                <label for="rep-lng">Longitud *</label>
+                <input type="number" step="any" id="rep-lng" placeholder="-74.18908" required />
+              </div>
+              <div class="campo" style="grid-column: 1 / -1;">
+                <label for="rep-foto">Ruta de foto (opcional, ej. datos/imgs/img1.jpeg)</label>
+                <input type="text" id="rep-foto" placeholder="datos/imgs/img1.jpeg" />
+              </div>
+            </div>
+
+            <div class="acciones">
+              <button type="submit" class="primario">Guardar reporte</button>
+              <button type="button" id="btn-geo">Usar geolocalización</button>
+            </div>
+            <div id="mensaje-captura" class="estado-msg"></div>
+          </form>
+        </section>
+
+        <section class="panel">
+          <h2>Persistencia local y JSON</h2>
+          <div class="acciones" style="margin-top: 0;">
+            <button type="button" id="btn-exportar">Exportar JSON visible</button>
+            <button type="button" id="btn-importar-trigger">Importar JSON</button>
+            <button type="button" id="btn-limpiar-locales">Borrar locales</button>
+            <input type="file" id="input-importar-json" accept="application/json,.json" style="display: none;" />
+          </div>
+          <div id="mensaje-json" class="estado-msg"></div>
+        </section>
+      </div>
+    </div>
   </div>
-
-  <div id="mapa"></div>
 
   <!-- Librerías externas -->
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script src="https://unpkg.com/leaflet.heat@0.2.0/dist/leaflet-heat.js"></script>
 
-  <!-- Módulos propios en la raíz (ajusta la ruta si los moviste a una carpeta) -->
+  <!-- Módulos propios -->
   <script src="./criticidad.js"></script>
   <script src="./filtros.js"></script>
   <script src="./resumen.js"></script>
   <script src="./mapa.js"></script>
+  <script src="./captura.js"></script>
 
   <script>
-    (async function iniciarPruebaMapa() {
-      const estadoEl = document.getElementById("estado-carga");
-      const coordsEl = document.getElementById("coords-seleccion");
+    (async function appPrincipal() {
+      let reportesBase = [];
+      let vias = {};
+      let criterios = null;
+      let ultimosFiltrados = [];
+
+      const el = {
+        infoGeneral: document.getElementById("info-estado-general"),
+        kpiTotal: document.getElementById("kpi-total"),
+        kpiNiveles: document.getElementById("kpi-niveles"),
+        kpiPromedio: document.getElementById("kpi-promedio"),
+        kpiMaximo: document.getElementById("kpi-maximo"),
+        kpiCuadraPuntaje: document.getElementById("kpi-cuadra-puntaje"),
+        kpiCuadraNombre: document.getElementById("kpi-cuadra-nombre"),
+        filtroCuadra: document.getElementById("filtro-cuadra"),
+        filtroCategoria: document.getElementById("filtro-categoria"),
+        filtroActor: document.getElementById("filtro-actor"),
+        filtroNivel: document.getElementById("filtro-nivel"),
+        filtroFranja: document.getElementById("filtro-franja"),
+        filtroDesde: document.getElementById("filtro-desde"),
+        filtroHasta: document.getElementById("filtro-hasta"),
+        btnLimpiarFiltros: document.getElementById("btn-limpiar-filtros"),
+        conteoTabla: document.getElementById("conteo-tabla"),
+        cuerpoTabla: document.getElementById("cuerpo-tabla-reportes"),
+        formNuevo: document.getElementById("form-nuevo-reporte"),
+        repCuadra: document.getElementById("rep-cuadra"),
+        repCategoria: document.getElementById("rep-categoria"),
+        repActor: document.getElementById("rep-actor"),
+        repFecha: document.getElementById("rep-fecha"),
+        repLat: document.getElementById("rep-lat"),
+        repLng: document.getElementById("rep-lng"),
+        repFoto: document.getElementById("rep-foto"),
+        btnGeo: document.getElementById("btn-geo"),
+        msgCaptura: document.getElementById("mensaje-captura"),
+        btnExportar: document.getElementById("btn-exportar"),
+        btnImportarTrigger: document.getElementById("btn-importar-trigger"),
+        inputImportarJson: document.getElementById("input-importar-json"),
+        btnLimpiarLocales: document.getElementById("btn-limpiar-locales"),
+        msgJson: document.getElementById("mensaje-json")
+      };
+
+      function escapar(texto) {
+        return String(texto ?? "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function poblarSelectCuadras(objVias) {
+        const claves = Object.keys(objVias || {});
+        claves.forEach((codigo) => {
+          const info = objVias[codigo];
+          const etiqueta = info && typeof info === "object" && info.nombre
+            ? `${codigo} — ${info.nombre}`
+            : codigo;
+
+          const optFiltro = document.createElement("option");
+          optFiltro.value = codigo;
+          optFiltro.textContent = etiqueta;
+          el.filtroCuadra.appendChild(optFiltro);
+
+          const optForm = document.createElement("option");
+          optForm.value = codigo;
+          optForm.textContent = etiqueta;
+          el.repCuadra.appendChild(optForm);
+        });
+      }
+
+      function leerFiltrosActuales() {
+        return {
+          cuadra: el.filtroCuadra.value,
+          categoria: el.filtroCategoria.value,
+          actor: el.filtroActor.value,
+          nivel: el.filtroNivel.value,
+          franja: el.filtroFranja.value,
+          desde: el.filtroDesde.value,
+          hasta: el.filtroHasta.value
+        };
+      }
+
+      function actualizarKPIs(resumen) {
+        el.kpiTotal.textContent = resumen.totalReportes;
+        el.kpiNiveles.textContent = `Alto: ${resumen.porNivel.Alto || 0} · Medio: ${resumen.porNivel.Medio || 0} · Bajo: ${resumen.porNivel.Bajo || 0}`;
+        el.kpiPromedio.textContent = resumen.puntajePromedio;
+        el.kpiMaximo.textContent = `Máximo: ${resumen.puntajeMaximo} / 10`;
+
+        if (resumen.cuadraCritica) {
+          el.kpiCuadraPuntaje.textContent = `${resumen.cuadraCritica.puntajeTotal} pts`;
+          el.kpiCuadraNombre.textContent = `${resumen.cuadraCritica.cuadra} (${resumen.cuadraCritica.cantidadReportes} rep.)`;
+        } else {
+          el.kpiCuadraPuntaje.textContent = "-";
+          el.kpiCuadraNombre.textContent = "Sin datos";
+        }
+      }
+
+      function actualizarTabla(lista) {
+        el.conteoTabla.textContent = lista.length;
+        if (!lista.length) {
+          el.cuerpoTabla.innerHTML = `<tr><td colspan="6" style="text-align:center;color:#64748b;">No hay reportes con los filtros actuales.</td></tr>`;
+          return;
+        }
+
+        el.cuerpoTabla.innerHTML = lista
+          .map((r) => {
+            const nivel = (r.criticidad && r.criticidad.nivel) || "Bajo";
+            const puntaje = (r.criticidad && typeof r.criticidad.puntaje === "number")
+              ? r.criticidad.puntaje
+              : "-";
+            return `
+              <tr>
+                <td><strong>${escapar(r.id)}</strong></td>
+                <td>${escapar(r.cuadra)}</td>
+                <td>${escapar(r.categoria)}</td>
+                <td>${escapar(r.actor)}</td>
+                <td>${escapar(r.fecha_hora)}</td>
+                <td><span class="badge badge-${escapar(nivel)}">${escapar(nivel)} (${escapar(puntaje)})</span></td>
+              </tr>
+            `;
+          })
+          .join("");
+      }
+
+      function refrescarVista(ajustarVista = false) {
+        const locales = CapturaControl.obtenerReportesLocales();
+        const combinados = CapturaControl.combinarReportes(reportesBase, locales);
+        const filtrados = filtrarReportes(combinados, leerFiltrosActuales(), { vias, criterios });
+        const resumen = generarResumen(filtrados, { vias, criterios });
+
+        ultimosFiltrados = filtrados;
+        actualizarKPIs(resumen);
+        actualizarTabla(filtrados);
+        MapaControl.renderizarReportesEnMapa(filtrados, { vias, ajustarVista });
+
+        el.infoGeneral.textContent = `Base: ${reportesBase.length} · Locales: ${locales.length} · Total: ${combinados.length}`;
+      }
 
       try {
-        const [reportes, vias, criterios] = await Promise.all([
-          fetch("./datos/reportes.json").then((res) => {
-            if (!res.ok) throw new Error("No se pudo cargar ./datos/reportes.json");
-            return res.json();
+        [reportesBase, vias, criterios] = await Promise.all([
+          fetch("./datos/reportes.json").then((r) => {
+            if (!r.ok) throw new Error("Error cargando ./datos/reportes.json");
+            return r.json();
           }),
-          fetch("./datos/vias.json").then((res) => {
-            if (!res.ok) throw new Error("No se pudo cargar ./datos/vias.json");
-            return res.json();
+          fetch("./datos/vias.json").then((r) => {
+            if (!r.ok) throw new Error("Error cargando ./datos/vias.json");
+            return r.json();
           }),
-          fetch("./datos/criterios.json").then((res) => {
-            if (!res.ok) throw new Error("No se pudo cargar ./datos/criterios.json");
-            return res.json();
+          fetch("./datos/criterios.json").then((r) => {
+            if (!r.ok) throw new Error("Error cargando ./datos/criterios.json");
+            return r.json();
           })
         ]);
 
+        poblarSelectCuadras(vias);
+        el.repFecha.value = CapturaControl.formatearFechaHoraLocal();
+
         MapaControl.inicializarMapa("mapa");
-        MapaControl.renderizarReportesEnMapa(reportes, {
-          vias,
-          ajustarVista: true
-        });
-
         MapaControl.alSeleccionarUbicacion(({ lat, lng }) => {
-          coordsEl.textContent = `Clic en el mapa: lat ${lat.toFixed(6)}, lng ${lng.toFixed(6)}`;
+          el.repLat.value = lat.toFixed(6);
+          el.repLng.value = lng.toFixed(6);
         });
 
-        const resumen = typeof generarResumen === "function"
-          ? generarResumen(reportes, { vias, criterios })
-          : null;
+        [
+          el.filtroCuadra,
+          el.filtroCategoria,
+          el.filtroActor,
+          el.filtroNivel,
+          el.filtroFranja,
+          el.filtroDesde,
+          el.filtroHasta
+        ].forEach((control) => {
+          control.addEventListener("change", () => refrescarVista(false));
+        });
 
-        estadoEl.textContent = resumen
-          ? `Reportes cargados: ${resumen.totalReportes} (Alto: ${resumen.porNivel.Alto}, Medio: ${resumen.porNivel.Medio}, Bajo: ${resumen.porNivel.Bajo})`
-          : `Reportes cargados: ${reportes.length}`;
-      } catch (error) {
-        console.error(error);
-        estadoEl.textContent = `Error: ${error.message}`;
+        el.btnLimpiarFiltros.addEventListener("click", () => {
+          el.filtroCuadra.value = "todas";
+          el.filtroCategoria.value = "todas";
+          el.filtroActor.value = "todos";
+          el.filtroNivel.value = "todos";
+          el.filtroFranja.value = "todas";
+          el.filtroDesde.value = "";
+          el.filtroHasta.value = "";
+          refrescarVista(false);
+        });
+
+        el.btnGeo.addEventListener("click", async () => {
+          el.msgCaptura.className = "estado-msg";
+          el.msgCaptura.textContent = "Obteniendo ubicación...";
+          try {
+            const coords = await CapturaControl.obtenerGeolocalizacionActual();
+            el.repLat.value = coords.lat.toFixed(6);
+            el.repLng.value = coords.lng.toFixed(6);
+            MapaControl.marcarUbicacionSeleccionada(coords.lat, coords.lng);
+            el.msgCaptura.className = "estado-msg estado-ok";
+            el.msgCaptura.textContent = "Ubicación actual asignada.";
+          } catch (err) {
+            el.msgCaptura.className = "estado-msg estado-err";
+            el.msgCaptura.textContent = err.message;
+          }
+        });
+
+        el.formNuevo.addEventListener("submit", (e) => {
+          e.preventDefault();
+          const res = CapturaControl.crearYGuardarReporte(
+            {
+              origen: "ciudadano",
+              cuadra: el.repCuadra.value,
+              categoria: el.repCategoria.value,
+              actor: el.repActor.value,
+              fecha_hora: el.repFecha.value,
+              lat: Number(el.repLat.value),
+              lng: Number(el.repLng.value),
+              foto: el.repFoto.value.trim() || null
+            },
+            { vias, criterios, reportesBase }
+          );
+
+          if (!res.ok) {
+            el.msgCaptura.className = "estado-msg estado-err";
+            el.msgCaptura.textContent = res.errores.join(" ");
+            return;
+          }
+
+          el.msgCaptura.className = "estado-msg estado-ok";
+          el.msgCaptura.textContent = `Guardado ${res.reporte.id} (${res.reporte.criticidad.nivel}, ${res.reporte.criticidad.puntaje}/10).`;
+          el.repFoto.value = "";
+          el.repFecha.value = CapturaControl.formatearFechaHoraLocal();
+          refrescarVista(false);
+        });
+
+        el.btnExportar.addEventListener("click", () => {
+          CapturaControl.exportarReportesJSON(ultimosFiltrados, "reportes-filtrados.json");
+          el.msgJson.className = "estado-msg estado-ok";
+          el.msgJson.textContent = `Exportados ${ultimosFiltrados.length} reportes.`;
+        });
+
+        el.btnImportarTrigger.addEventListener("click", () => {
+          el.inputImportarJson.click();
+        });
+
+        el.inputImportarJson.addEventListener("change", async (e) => {
+          const archivo = e.target.files && e.target.files[0];
+          if (!archivo) return;
+          const texto = await archivo.text();
+          const res = CapturaControl.importarReportesJSON(texto, {
+            vias,
+            criterios,
+            reportesBase
+          });
+          e.target.value = "";
+          el.msgJson.className = res.ok ? "estado-msg estado-ok" : "estado-msg estado-err";
+          el.msgJson.textContent = `Importados: ${res.importados}${res.errores.length ? " · Avisos: " + res.errores.join(" ") : ""}`;
+          refrescarVista(false);
+        });
+
+        el.btnLimpiarLocales.addEventListener("click", () => {
+          CapturaControl.limpiarReportesLocales();
+          el.msgJson.className = "estado-msg estado-ok";
+          el.msgJson.textContent = "Reportes locales borrados de localStorage.";
+          refrescarVista(false);
+        });
+
+        refrescarVista(true);
+      } catch (err) {
+        console.error(err);
+        el.infoGeneral.textContent = `Error: ${err.message}`;
       }
     })();
   </script>

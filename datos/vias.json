@@ -1,4 +1,9 @@
 {
+    "fuera_del_registro": {
+    "tipo": "secundaria",
+    "nombre": "Fuera del registro (calle no mapeada)",
+    "sector": "alrededores_unimagdalena"
+    },
     "C29H-CR21F-CR22": {
     "tipo": "arterial",
     "nombre": "Calle 29H entre carrera 21F y carrera 22",
