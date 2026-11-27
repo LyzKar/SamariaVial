@@ -408,8 +408,8 @@
                 <input type="number" step="any" id="rep-lng" placeholder="-74.18908" required />
               </div>
               <div class="campo" style="grid-column: 1 / -1;">
-                <label for="rep-foto">Ruta de foto (opcional, ej. datos/imgs/img1.jpeg)</label>
-                <input type="text" id="rep-foto" placeholder="datos/imgs/img1.jpeg" />
+                <label for="rep-foto-file">Subir foto desde el dispositivo (opcional)</label>
+                <input type="file" id="rep-foto-file" accept="image/*" />
               </div>
             </div>
 
@@ -478,10 +478,10 @@
         repFecha: document.getElementById("rep-fecha"),
         repLat: document.getElementById("rep-lat"),
         repLng: document.getElementById("rep-lng"),
-        repFoto: document.getElementById("rep-foto"),
         btnGeo: document.getElementById("btn-geo"),
         msgCaptura: document.getElementById("mensaje-captura"),
         btnExportar: document.getElementById("btn-exportar"),
+        repFotoFile: document.getElementById("rep-foto-file"),
         btnImportarTrigger: document.getElementById("btn-importar-trigger"),
         inputImportarJson: document.getElementById("input-importar-json"),
         btnLimpiarLocales: document.getElementById("btn-limpiar-locales"),
@@ -648,8 +648,27 @@
           }
         });
 
-        el.formNuevo.addEventListener("submit", (e) => {
+        el.formNuevo.addEventListener("submit", async (e) => {
           e.preventDefault();
+          el.msgCaptura.className = "estado-msg";
+          el.msgCaptura.textContent = "Guardando reporte...";
+
+          let fotoFinal = null;
+          const archivoFoto = el.repFotoFile && el.repFotoFile.files ? el.repFotoFile.files[0] : null;
+
+          if (archivoFoto) {
+            try {
+              fotoFinal = await CapturaControl.procesarImagenArchivo(archivoFoto, {
+                maxAncho: 800,
+                calidad: 0.7
+              });
+            } catch (err) {
+              el.msgCaptura.className = "estado-msg estado-err";
+              el.msgCaptura.textContent = err.message;
+              return;
+            }
+          }
+
           const res = CapturaControl.crearYGuardarReporte(
             {
               origen: "ciudadano",
@@ -659,7 +678,7 @@
               fecha_hora: el.repFecha.value,
               lat: Number(el.repLat.value),
               lng: Number(el.repLng.value),
-              foto: el.repFoto.value.trim() || null
+              foto: fotoFinal
             },
             { vias, criterios, reportesBase }
           );
@@ -672,7 +691,7 @@
 
           el.msgCaptura.className = "estado-msg estado-ok";
           el.msgCaptura.textContent = `Guardado ${res.reporte.id} (${res.reporte.criticidad.nivel}, ${res.reporte.criticidad.puntaje}/10).`;
-          el.repFoto.value = "";
+          if (el.repFotoFile) el.repFotoFile.value = "";
           el.repFecha.value = CapturaControl.formatearFechaHoraLocal();
           refrescarVista(false);
         });

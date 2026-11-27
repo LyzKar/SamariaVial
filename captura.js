@@ -19,6 +19,49 @@
     "mobiliario_comercial"
   ];
 
+  function procesarImagenArchivo(file, opciones = {}) {
+    const maxAncho = opciones.maxAncho || 800;
+    const calidad = typeof opciones.calidad === "number" ? opciones.calidad : 0.7;
+
+    return new Promise((resolve, reject) => {
+      if (!file) {
+        resolve(null);
+        return;
+      }
+
+      if (!file.type || !file.type.startsWith("image/")) {
+        reject(new Error("El archivo seleccionado no es una imagen válida."));
+        return;
+      }
+
+      const reader = new FileReader();
+      reader.onerror = () => reject(new Error("No se pudo leer la imagen."));
+      reader.onload = () => {
+        const img = new Image();
+        img.onerror = () => reject(new Error("No se pudo decodificar la imagen."));
+        img.onload = () => {
+          let { width, height } = img;
+          if (width > maxAncho) {
+            height = Math.round((height * maxAncho) / width);
+            width = maxAncho;
+          }
+
+          const canvas = document.createElement("canvas");
+          canvas.width = width;
+          canvas.height = height;
+          const ctx = canvas.getContext("2d");
+          ctx.drawImage(img, 0, 0, width, height);
+
+          const dataUrl = canvas.toDataURL("image/jpeg", calidad);
+          resolve(dataUrl);
+        };
+        img.src = reader.result;
+      };
+
+      reader.readAsDataURL(file);
+    });
+  }
+
   /**
    * Formatea una fecha/hora actual o Date a "AAAA-MM-DDTHH:MM".
    */
@@ -374,6 +417,7 @@
       CLAVE_STORAGE,
       CATEGORIAS_VALIDAS,
       ACTORES_VALIDOS,
+      procesarImagenArchivo,
       formatearFechaHoraLocal,
       generarSiguienteId,
       obtenerReportesLocales,
