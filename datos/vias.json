@@ -1,0 +1,53 @@
+{
+    "C29H-CR21F-CR22": {
+    "tipo": "arterial",
+    "nombre": "Calle 29H entre carrera 21F y carrera 22",
+    "sector": "Comuna 1 / Alrededores Unimagdalena"
+    },
+    "CR21F-C29H-C29I": {
+    "tipo": "secundaria",
+    "nombre": "Carrera 21F entre calle 29H y calle 29I",
+    "sector": "Comuna 1 / Alrededores Unimagdalena"
+    },
+    "C29H-CR21E-CR21F": {
+    "tipo": "arterial",
+    "nombre": "Calle 29H entre carrera 21E y carrera 21F",
+    "sector": "Comuna 1 / Alrededores Unimagdalena"
+    },
+    "C29H-CR21C3-CR21C4": {
+    "tipo": "arterial",
+    "nombre": "Calle 29H entre carrera 21C3 y carrera 21C4",
+    "sector": "Comuna 1 / Alrededores Unimagdalena"
+    },
+    "C29H-CR21C2-CR21C3": {
+    "tipo": "arterial",
+    "nombre": "Calle 29H entre carrera 21C2 y carrera 21C3",
+    "sector": "Comuna 1 / Alrededores Unimagdalena"
+    },
+    "C29H-CR21C4-CR21D": {
+    "tipo": "arterial",
+    "nombre": "Calle 29H entre carrera 21C4 y carrera 21D",
+    "sector": "Comuna 1 / Alrededores Unimagdalena"
+    },
+    "C29H-CR21D-CR21D1": {
+    "tipo": "arterial",
+    "nombre": "Calle 29H entre carrera 21D y carrera 21D1",
+    "sector": "Comuna 1 / Alrededores Unimagdalena"
+    },
+    "C29I-CR21D-CR21D1": {
+    "tipo": "arterial",
+    "nombre": "Calle 29I entre carrera 21D y carrera 21D1",
+    "sector": "Comuna 1 / Alrededores Unimagdalena"
+    },
+    "C29I1-CR21D-CR21D1": {
+    "tipo": "secundaria",
+    "nombre": "Calle 29I1 entre carrera 21D y carrera 21D1",
+    "sector": "Comuna 1 / Alrededores Unimagdalena"
+    },
+    "C29H-CR21D1-CR21E": {
+    "tipo": "arterial",
+    "nombre": "Calle 29H entre carrera 21D1 y carrera 21E",
+    "sector": "Comuna 1 / Alrededores Unimagdalena"
+    }
+}
+

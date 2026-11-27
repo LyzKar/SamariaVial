@@ -1,0 +1,167 @@
+[
+  {
+    "id": "MP-001",
+    "origen": "campo",
+    "fecha_hora": "2026-11-26T15:15",
+    "lat": 11.226177,
+    "lng": -74.189078,
+    "cuadra": "C29H-CR21F-CR22",
+    "categoria": "invasion_anden",
+    "actor": "vehiculo_particular",
+    "foto": "datos/imgs/img1.jpeg",
+    "criticidad": {
+      "puntaje": 6,
+      "nivel": "Medio"
+    }
+  },
+  {
+    "id": "MP-002",
+    "origen": "campo",
+    "fecha_hora": "2026-11-26T15:17",
+    "lat": 11.226218,
+    "lng": -74.189098,
+    "cuadra": "C29H-CR21F-CR22",
+    "categoria": "doble_fila",
+    "actor": "vehiculo_particular",
+    "foto": "datos/imgs/img2.jpeg",
+    "criticidad": {
+      "puntaje": 7,
+      "nivel": "Alto"
+    }
+  },
+  {
+    "id": "MP-003",
+    "origen": "campo",
+    "fecha_hora": "2026-11-26T15:21",
+    "lat": 11.225893,
+    "lng": -74.189355,
+    "cuadra": "CR21F-C29H-C29I",
+    "categoria": "doble_fila",
+    "actor": "vehiculo_particular",
+    "foto": "datos/imgs/img4.jpeg",
+    "criticidad": {
+      "puntaje": 5,
+      "nivel": "Medio"
+    }
+  },
+  {
+    "id": "MP-004",
+    "origen": "campo",
+    "fecha_hora": "2026-11-26T15:24",
+    "lat": 11.225784,
+    "lng": -74.189575,
+    "cuadra": "C29H-CR21E-CR21F",
+    "categoria": "invasion_anden",
+    "actor": "vehiculo_particular",
+    "foto": "datos/imgs/img5.jpeg",
+    "criticidad": {
+      "puntaje": 6,
+      "nivel": "Medio"
+    }
+  },
+  {
+    "id": "MP-005",
+    "origen": "campo",
+    "fecha_hora": "2026-11-26T15:26",
+    "lat": 11.225807,
+    "lng": -74.189719,
+    "cuadra": "C29H-CR21D-CR21E",
+    "categoria": "doble_fila",
+    "actor": "vehiculo_particular",
+    "foto": "datos/imgs/img6.jpeg",
+    "criticidad": {
+      "puntaje": 7,
+      "nivel": "Alto"
+    }
+  },
+  {
+    "id": "MP-006",
+    "origen": "campo",
+    "fecha_hora": "2026-11-26T15:27",
+    "lat": 11.225706697154157,
+    "lng": -74.18985020052898,
+    "cuadra": "C29H-CR21D1-CR21E",
+    "categoria": "doble_fila",
+    "actor": "vehiculo_particular",
+    "foto": "datos/imgs/img7.jpeg",
+    "criticidad": {
+      "puntaje": 7,
+      "nivel": "Alto"
+    }
+  },
+  {
+    "id": "MP-007",
+    "origen": "campo",
+    "fecha_hora": "2026-11-26T15:29",
+    "lat": 11.225598912451648,
+    "lng": -74.18989534904937,
+    "cuadra": "C29H-CR21D1-CR21E",
+    "categoria": "invasion_anden",
+    "actor": "vehiculo_particular",
+    "foto": "datos/imgs/img8.jpeg",
+    "criticidad": {
+      "puntaje": 6,
+      "nivel": "Medio"
+    }
+  },
+  {
+    "id": "MP-008",
+    "origen": "campo",
+    "fecha_hora": "2026-11-26T15:34",
+    "lat": 11.225631798620261,
+    "lng": -74.18993692329008,
+    "cuadra": "C29H-CR21D1-CR21E",
+    "categoria": "doble_fila",
+    "actor": "vehiculo_particular",
+    "foto": "datos/imgs/img9.jpeg",
+    "criticidad": {
+      "puntaje": 7,
+      "nivel": "Alto"
+    }
+  },
+  {
+    "id": "MP-009",
+    "origen": "campo",
+    "fecha_hora": "2026-11-26T15:36",
+    "lat": 11.22551803252709,
+    "lng": -74.19007622874092,
+    "cuadra": "C29H-CR21D1-CR21E",
+    "categoria": "doble_fila",
+    "actor": "vehiculo_particular",
+    "foto": "datos/imgs/img10.jpeg",
+    "criticidad": {
+      "puntaje": 7,
+      "nivel": "Alto"
+    }
+  },
+  {
+    "id": "MP-010",
+    "origen": "campo",
+    "fecha_hora": "2026-11-26T15:40",
+    "lat": 11.224596699945275,
+    "lng": -74.19107748669788,
+    "cuadra": "C29H-CR21D-CR21D1",
+    "categoria": "invasion_anden",
+    "actor": "vehiculo_particular",
+    "foto": "datos/imgs/img15.jpeg",
+    "criticidad": {
+      "puntaje": 6,
+      "nivel": "Medio"
+    }
+  },
+  {
+    "id": "MP-011",
+    "origen": "campo",
+    "fecha_hora": "2026-11-26T15:43",
+    "lat": 11.224724,
+    "lng": -74.190433,
+    "cuadra": "C29I-CR21D-CR21D1",
+    "categoria": "doble_fila",
+    "actor": "vehiculo_particular",
+    "foto": "datos/imgs/img14.jpeg",
+    "criticidad": {
+      "puntaje": 5,
+      "nivel": "Medio"
+    }
+  }
+]
