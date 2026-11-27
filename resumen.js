@@ -66,6 +66,7 @@ function generarResumen(reportes = [], opciones = {}) {
 
   const porCategoria = {
     doble_fila: 0,
+    via_prohibida: 0,
     bloqueo_rampa_cebra_paradero: 0,
     invasion_anden: 0
   };

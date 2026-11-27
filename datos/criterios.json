@@ -2,6 +2,7 @@
   "puntaje_maximo": 10,
   "categoria": {
     "doble_fila": 3,
+    "via_prohibida": 3,
     "bloqueo_rampa_cebra_paradero": 3,
     "invasion_anden": 2
   },

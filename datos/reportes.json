@@ -6,12 +6,12 @@
     "lat": 11.226177,
     "lng": -74.189078,
     "cuadra": "C29H-CR21F-CR22",
-    "categoria": "invasion_anden",
+    "categoria": "via_prohibida",
     "actor": "vehiculo_particular",
     "foto": "datos/imgs/img1.jpeg",
     "criticidad": {
-      "puntaje": 6,
-      "nivel": "Medio"
+      "puntaje": 7,
+      "nivel": "Alto"
     }
   },
   {
@@ -21,12 +21,12 @@
     "lat": 11.226218,
     "lng": -74.189098,
     "cuadra": "C29H-CR21F-CR22",
-    "categoria": "doble_fila",
+    "categoria": "invasion_anden",
     "actor": "vehiculo_particular",
     "foto": "datos/imgs/img2.jpeg",
     "criticidad": {
-      "puntaje": 7,
-      "nivel": "Alto"
+      "puntaje": 6,
+      "nivel": "Medio"
     }
   },
   {
@@ -66,7 +66,7 @@
     "lat": 11.225807,
     "lng": -74.189719,
     "cuadra": "C29H-CR21D-CR21E",
-    "categoria": "doble_fila",
+    "categoria": "via_prohibida",
     "actor": "vehiculo_particular",
     "foto": "datos/imgs/img6.jpeg",
     "criticidad": {
@@ -81,7 +81,7 @@
     "lat": 11.225706697154157,
     "lng": -74.18985020052898,
     "cuadra": "C29H-CR21D1-CR21E",
-    "categoria": "doble_fila",
+    "categoria": "via_prohibida",
     "actor": "vehiculo_particular",
     "foto": "datos/imgs/img7.jpeg",
     "criticidad": {
@@ -111,7 +111,7 @@
     "lat": 11.225631798620261,
     "lng": -74.18993692329008,
     "cuadra": "C29H-CR21D1-CR21E",
-    "categoria": "doble_fila",
+    "categoria": "via_prohibida",
     "actor": "vehiculo_particular",
     "foto": "datos/imgs/img9.jpeg",
     "criticidad": {
@@ -126,7 +126,7 @@
     "lat": 11.22551803252709,
     "lng": -74.19007622874092,
     "cuadra": "C29H-CR21D1-CR21E",
-    "categoria": "doble_fila",
+    "categoria": "via_prohibida",
     "actor": "vehiculo_particular",
     "foto": "datos/imgs/img10.jpeg",
     "criticidad": {
