@@ -163,7 +163,8 @@
       "puntaje": 5,
       "nivel": "Medio"
     }
-    {
+  },
+  {
     "id": "MP-012",
     "origen": "campo",
     "fecha_hora": "2026-11-26T18:43",
@@ -174,176 +175,188 @@
     "actor": "vehiculo_particular",
     "foto": "datos/imgs/img0000.jpeg",
     "criticidad": {
-      "puntaje": 5,
-      "nivel": "Medio"
+      "puntaje": 9,
+      "nivel": "Alto"
     }
-    {
+  },
+  {
     "id": "MP-013",
     "origen": "campo",
     "fecha_hora": "2026-11-26T18:48",
-    "lat": 11.225667156484402, 
+    "lat": 11.225667156484402,
     "lng": -74.18976211273696,
-    "cuadra":  "C29H-CR21D1-CR21E",
+    "cuadra": "C29H-CR21D1-CR21E",
     "categoria": "bloqueo_rampa_cebra_paradero",
     "actor": "vehiculo_particular",
     "foto": "datos/imgs/img0000.jpeg",
     "criticidad": {
-      "puntaje": 5,
-      "nivel": "Medio"
+      "puntaje": 9,
+      "nivel": "Alto"
     }
-    {
+  },
+  {
     "id": "MP-014",
     "origen": "campo",
     "fecha_hora": "2026-11-26T18:53",
-    "lat": 11.22540932884937, 
-    "lng": -74.19010543547715 ,
-    "cuadra":  "C29H-CR21D1-CR21E",
+    "lat": 11.22540932884937,
+    "lng": -74.19010543547715,
+    "cuadra": "C29H-CR21D1-CR21E",
     "categoria": "bloqueo_rampa_cebra_paradero",
     "actor": "vehiculo_particular",
     "foto": "datos/imgs/img0000.jpeg",
     "criticidad": {
-      "puntaje": 5,
-      "nivel": "Medio"
+      "puntaje": 9,
+      "nivel": "Alto"
     }
-    {
+  },
+  {
     "id": "MP-015",
     "origen": "campo",
     "fecha_hora": "2026-11-26T18:59",
-    "lat": 11.225127822894438, 
-    "lng": -74.19044071163697 ,
-    "cuadra":  "C29H-CR21D-CR21D1",
+    "lat": 11.225127822894438,
+    "lng": -74.19044071163697,
+    "cuadra": "C29H-CR21D-CR21D1",
     "categoria": "bloqueo_rampa_cebra_paradero",
     "actor": "vehiculo_particular",
     "foto": "datos/imgs/img0000.jpeg",
     "criticidad": {
-      "puntaje": 5,
-      "nivel": "Medio"
+      "puntaje": 9,
+      "nivel": "Alto"
     }
-    {
+  },
+  {
     "id": "MP-016",
     "origen": "campo",
     "fecha_hora": "2026-11-26T17:03",
-    "lat": 11.224877887474152,  
+    "lat": 11.224877887474152,
     "lng": -74.19074648347633,
-    "cuadra":  "C29H-CR21D-CR21D1",
+    "cuadra": "C29H-CR21D-CR21D1",
     "categoria": "bloqueo_rampa_cebra_paradero",
     "actor": "vehiculo_particular",
     "foto": "datos/imgs/img0000.jpeg",
     "criticidad": {
-      "puntaje": 5,
-      "nivel": "Medio"
+      "puntaje": 9,
+      "nivel": "Alto"
     }
-    {
+  },
+  {
     "id": "MP-017",
     "origen": "campo",
     "fecha_hora": "2026-11-26T17:08",
-    "lat": 11.22477791324723,   
+    "lat": 11.22477791324723,
     "lng": -74.19087254729499,
-    "cuadra":  "C29H-CR21D-CR21D1",
+    "cuadra": "C29H-CR21D-CR21D1",
     "categoria": "bloqueo_rampa_cebra_paradero",
     "actor": "vehiculo_particular",
     "foto": "datos/imgs/img0000.jpeg",
     "criticidad": {
-      "puntaje": 5,
-      "nivel": "Medio"
+      "puntaje": 9,
+      "nivel": "Alto"
     }
-    {
+  },
+  {
     "id": "MP-018",
     "origen": "campo",
     "fecha_hora": "2026-11-26T17:10",
-    "lat": 11.224591119204163,    
+    "lat": 11.224591119204163,
     "lng": -74.1911193105145,
-    "cuadra":  "C29H-CR21D-CR21D1",
+    "cuadra": "C29H-CR21D-CR21D1",
     "categoria": "bloqueo_rampa_cebra_paradero",
     "actor": "vehiculo_particular",
     "foto": "datos/imgs/img0000.jpeg",
     "criticidad": {
-      "puntaje": 5,
-      "nivel": "Medio"
+      "puntaje": 9,
+      "nivel": "Alto"
     }
-    {
+  },
+  {
     "id": "MP-019",
     "origen": "campo",
     "fecha_hora": "2026-11-26T17:16",
-    "lat": 11.224709533651195,     
+    "lat": 11.224709533651195,
     "lng": -74.19096617395094,
-    "cuadra":  "C29H-CR21D-CR21D1",
+    "cuadra": "C29H-CR21D-CR21D1",
     "categoria": "bloqueo_rampa_cebra_paradero",
     "actor": "vehiculo_particular",
     "foto": "datos/imgs/img0000.jpeg",
     "criticidad": {
-      "puntaje": 5,
-      "nivel": "Medio"
+      "puntaje": 9,
+      "nivel": "Alto"
     }
-    {
+  },
+  {
     "id": "MP-020",
     "origen": "campo",
     "fecha_hora": "2026-11-26T17:22",
-    "lat": 11.224804246102458,      
+    "lat": 11.224804246102458,
     "lng": -74.19084011013292,
-    "cuadra":  "C29H-CR21D-CR21D1",
+    "cuadra": "C29H-CR21D-CR21D1",
     "categoria": "bloqueo_rampa_cebra_paradero",
     "actor": "vehiculo_particular",
     "foto": "datos/imgs/img0000.jpeg",
     "criticidad": {
-      "puntaje": 5,
-      "nivel": "Medio"
+      "puntaje": 9,
+      "nivel": "Alto"
     }
-    {
+  },
+  {
     "id": "MP-021",
     "origen": "campo",
     "fecha_hora": "2026-11-26T17:27",
-    "lat": 11.224825293309083,       
+    "lat": 11.224825293309083,
     "lng": -74.19098494941393,
-    "cuadra":  "C29H-CR21D-CR21D1",
+    "cuadra": "C29H-CR21D-CR21D1",
     "categoria": "bloqueo_rampa_cebra_paradero",
     "actor": "vehiculo_particular",
     "foto": "datos/imgs/img0000.jpeg",
     "criticidad": {
-      "puntaje": 5,
-      "nivel": "Medio"
+      "puntaje": 9,
+      "nivel": "Alto"
     }
-    {
+  },
+  {
     "id": "MP-022",
     "origen": "campo",
     "fecha_hora": "2026-11-26T17:30",
-    "lat": 11.224927898419416,        
+    "lat": 11.224927898419416,
     "lng": -74.19081865246166,
-    "cuadra":  "C29H-CR21D-CR21D1",
+    "cuadra": "C29H-CR21D-CR21D1",
     "categoria": "bloqueo_rampa_cebra_paradero",
     "actor": "vehiculo_particular",
     "foto": "datos/imgs/img0000.jpeg",
     "criticidad": {
-      "puntaje": 5,
-      "nivel": "Medio"
+      "puntaje": 9,
+      "nivel": "Alto"
     }
-    {
+  },
+  {
     "id": "MP-023",
     "origen": "campo",
     "fecha_hora": "2026-11-26T17:34",
-    "lat": 11.225083121467508,         
+    "lat": 11.225083121467508,
     "lng": -74.19062821562858,
-    "cuadra":  "C29H-CR21D-CR21D1",
+    "cuadra": "C29H-CR21D-CR21D1",
     "categoria": "bloqueo_rampa_cebra_paradero",
     "actor": "vehiculo_particular",
     "foto": "datos/imgs/img0000.jpeg",
     "criticidad": {
-      "puntaje": 5,
-      "nivel": "Medio"
+      "puntaje": 9,
+      "nivel": "Alto"
     }
-    {
+  },
+  {
     "id": "MP-024",
     "origen": "campo",
     "fecha_hora": "2026-11-26T17:36",
-    "lat": 11.225159417510516,          
+    "lat": 11.225159417510516,
     "lng": -74.19055043157026,
-    "cuadra":  "C29H-CR21D-CR21D1",
+    "cuadra": "C29H-CR21D-CR21D1",
     "categoria": "bloqueo_rampa_cebra_paradero",
     "actor": "vehiculo_particular",
     "foto": "datos/imgs/img0000.jpeg",
     "criticidad": {
-      "puntaje": 5,
-      "nivel": "Medio"
+      "puntaje": 9,
+      "nivel": "Alto"
     }
   }
 ]
