@@ -28,7 +28,7 @@
 * **Cómo lo notaron:** Al abrir en Live Server y ejecutar la prueba en la consola, apareció `404 (Not Found)` para `/js/criticidad.js`, rechazo por tipo MIME (`nosniff`) y `ReferenceError: Can't find variable: calcularCriticidad`.
 * **Cómo lo corrigieron:** Se corrigió la ruta del script en `index.html` a `./criticidad.js` (y se verificó la ubicación real del archivo antes de volver a probar).
 * **Instrucción final:** *"En tu `index.html`, cambia la etiqueta `<script>` a la ruta real donde está el archivo: `<script src="./criticidad.js"></script>`."*
-![Consola con error 404 y ReferenceError](/Users/theknight/Desktop/programacion/Git/Control-de-mal-parqueo-y-espacio-publico/evidencias/falla1.jpg)
+![Consola con error 404 y ReferenceError](../evidencias/falla1.jpg)
 
 ### Fallo 2: Unificar `via_prohibida` dentro de `doble_fila` en lugar de mantener categorías independientes
 * **Lo que se pidió:** Armar `datos/reportes.json` calculando la `criticidad` de los registros ingresados.
@@ -36,3 +36,4 @@
 * **Cómo lo notaron:** Se contrastó con la aclaración del docente sobre tratar las categorías de forma independiente y se revisó `reportes_2.json` junto con `criterios.json` y `resumen.js`.
 * **Cómo lo corrigieron:** Se mantuvo `"via_prohibida"` como categoría independiente en `reportes.json`, se agregó su peso en `criterios.json` y `resumen.js`, y se recalcularon los valores de `criticidad`.
 * **Instrucción final:** Agregar `"via_prohibida"` a `criterios.categoria` y a `porCategoria` en `resumen.js`, y calcular `criticidad` de cada reporte según esa clave independiente.
+![Conversacion sobre el error en las categorias](../evidencias/falla2.jpg)
